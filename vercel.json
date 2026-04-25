@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/sync/cron",
+      "schedule": "0 */4 * * *"
+    }
+  ],
+  "functions": {
+    "src/app/api/sync/cron/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/sync/[projectId]/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}

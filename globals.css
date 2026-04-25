@@ -1,0 +1,59 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Pegasus Command Center Dark ── */
+    --bg-primary:   #0F172A;
+    --bg-card:      #1E293B;
+    --bg-card2:     #253347;
+    --border:       rgba(148, 163, 184, 0.12);
+    --border-2:     rgba(148, 163, 184, 0.22);
+    --text:         #F1F5F9;
+    --muted:        #94A3B8;
+    --accent:       #6366F1;
+    --accent-2:     #818CF8;
+
+    /* Status colors */
+    --status-ok:    #10B981;
+    --status-warn:  #F59E0B;
+    --status-crit:  #EF4444;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text);
+    font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar        { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: var(--border-2); border-radius: 2px; }
+}
+
+@layer utilities {
+  .bg-primary    { background-color: var(--bg-primary); }
+  .bg-card       { background-color: var(--bg-card); }
+  .bg-card2      { background-color: var(--bg-card2); }
+  .border-default { border-color: var(--border); }
+  .text-muted    { color: var(--muted); }
+  .text-accent   { color: var(--accent); }
+  .text-accent-2 { color: var(--accent-2); }
+
+  /* Status indicator animations */
+  .pulse-status {
+    animation: pulseDot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+}
